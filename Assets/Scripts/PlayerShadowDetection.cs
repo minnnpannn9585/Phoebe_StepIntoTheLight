@@ -3,7 +3,6 @@
 [DisallowMultipleComponent]
 public class PlayerShadowDetection : MonoBehaviour
 {
-    public Color normalColor = Color.green;
     public Color shadowColor = Color.red;
 
     private Renderer playerRenderer;
@@ -12,7 +11,6 @@ public class PlayerShadowDetection : MonoBehaviour
     private void Start()
     {
         playerRenderer = GetComponent<Renderer>();
-        SetNormal();
     }
 
     private void Update()
@@ -38,15 +36,6 @@ public class PlayerShadowDetection : MonoBehaviour
         TryFailByShadow(collision.collider);
     }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (_failed)
-            return;
-
-        if (other.CompareTag("Shadow"))
-            SetNormal();
-    }
-
     private void TryFailByShadow(Collider other)
     {
         if (_failed)
@@ -61,11 +50,5 @@ public class PlayerShadowDetection : MonoBehaviour
 
         Debug.Log("Hit shadow! Game Over.");
         // TODO: 在这里接入你的失败逻辑（重开/扣血/禁用移动等）
-    }
-
-    private void SetNormal()
-    {
-        if (playerRenderer != null)
-            playerRenderer.material.color = normalColor;
     }
 }
